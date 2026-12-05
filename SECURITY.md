@@ -1,0 +1,7 @@
+# Security policy
+
+Report suspected vulnerabilities through GitHub private vulnerability reporting when enabled. If the private reporting form is unavailable, contact the maintainer privately through the contact information on their GitHub profile. Include the affected version, operation, and steps to reproduce with synthetic input. Keep sensitive values and private evidence out of reports and public issues. [Repository security page](https://github.com/vladislavsolodki/configverity/security) · [Maintainer](https://github.com/vladislavsolodki)
+
+Trusted Linux execution requires a caller-selected runner. Review its executable, artifact paths, arguments, working directories, environment forwarding, and input mappings before authorizing a run. The driver runs with the caller's permissions. Private attempt directories and process-group cleanup are resource boundaries. Sandboxing is the caller's responsibility. Detached processes and filesystem writes outside the workspace can outlive cleanup. [Execution](docs/execution.md) · [Threat model](docs/threat-model.md)
+
+Keep private inputs behind runner references and authorize collector value export separately. Review untrusted contracts, bundles, and imported evidence before authorizing any execution. Checksums and attempt associations detect inconsistencies within supplied evidence. Authenticity depends on a trusted producer and transport. [Supply-chain security](docs/release.md#supply-chain-security)

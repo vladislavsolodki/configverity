@@ -1,0 +1,2275 @@
+{
+  "$defs": {
+    "behavioralResult": {
+      "additionalProperties": false,
+      "properties": {
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/typeAssertion"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "attempt": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "experiment": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "kind": {
+          "const": "behavioralResult"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "startup": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "experiment",
+        "attempt",
+        "assertions"
+      ],
+      "type": "object"
+    },
+    "bundleManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "files": {
+          "additionalProperties": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "bundleManifest"
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "files"
+      ],
+      "type": "object"
+    },
+    "captureAuthorization": {
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "environment": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "instance": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "kind": {
+          "const": "captureAuthorization"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/typeCaptureObservation"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "profiles": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "release": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "application",
+        "release",
+        "environment",
+        "instance",
+        "observations",
+        "profiles"
+      ],
+      "type": "object"
+    },
+    "capturePlan": {
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "kind": {
+          "const": "capturePlan"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/typeCaptureObservation"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "release": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "application",
+        "release",
+        "observations"
+      ],
+      "type": "object"
+    },
+    "comparisonReport": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/typeFinding"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "comparisonReport"
+        },
+        "mode": {
+          "enum": [
+            "behavior-only",
+            "configuration-only",
+            "combined"
+          ],
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "outcome",
+        "checks"
+      ],
+      "type": "object"
+    },
+    "compatibilityReport": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "maxLength": 16384,
+              "type": "string"
+            },
+            "maxProperties": 4096,
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "cells": {
+          "additionalProperties": {
+            "$ref": "#/$defs/typeFindings"
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "compatibilityReport"
+        },
+        "mode": {
+          "enum": [
+            "behavior-only",
+            "configuration-only",
+            "combined"
+          ],
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "paths": {
+          "additionalProperties": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "sensitivity": {
+          "items": {
+            "$ref": "#/$defs/typeFinding"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "outcome",
+        "cells",
+        "paths",
+        "sensitivity"
+      ],
+      "type": "object"
+    },
+    "contract": {
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/typeAssertionSpec"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "diagnosis": {
+          "$ref": "#/$defs/typeDiagnosisSpec"
+        },
+        "environment": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "kind": {
+          "const": "contract"
+        },
+        "matrix": {
+          "$ref": "#/$defs/typeMatrixSpec"
+        },
+        "mode": {
+          "enum": [
+            "behavior-only",
+            "configuration-only",
+            "combined"
+          ],
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/typeObservationSpec"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/typeRule"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "application",
+        "environment",
+        "mode"
+      ],
+      "type": "object"
+    },
+    "diagnosisReport": {
+      "additionalProperties": false,
+      "properties": {
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/typeArtifact"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "bundle": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "changeUnits": {
+          "items": {
+            "$ref": "#/$defs/typeChange"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "guidance": {
+          "items": {
+            "$ref": "#/$defs/typeFinding"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "inputs": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "isolation": {
+          "$ref": "#/$defs/typeReport"
+        },
+        "kind": {
+          "const": "diagnosisReport"
+        },
+        "matrix": {
+          "$ref": "#/$defs/typeMatrixReport"
+        },
+        "mode": {
+          "enum": [
+            "behavior-only",
+            "configuration-only",
+            "combined"
+          ],
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/typeDiagnosisObservation"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "releaseGate": {
+          "$ref": "#/$defs/typeFindings"
+        },
+        "replay": {
+          "$ref": "#/$defs/typeReplayReport"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "selectedCell": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "work": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "outcome",
+        "artifacts",
+        "inputs"
+      ],
+      "type": "object"
+    },
+    "experimentPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/typeArtifact"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "attribution": {
+          "items": {
+            "$ref": "#/$defs/typeAttribution"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "budget": {
+          "$ref": "#/$defs/typeBudget"
+        },
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/typeCell"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "environment": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/typeInputSet"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "experimentPlan"
+        },
+        "paths": {
+          "items": {
+            "$ref": "#/$defs/typePath"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "policy": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "sensitivities": {
+          "items": {
+            "$ref": "#/$defs/typeSensitivity"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "application",
+        "environment",
+        "policy",
+        "artifacts",
+        "inputs",
+        "cells",
+        "budget"
+      ],
+      "type": "object"
+    },
+    "experimentResult": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "assertions": {
+          "items": {
+            "$ref": "#/$defs/typeAssertion"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "attempt": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "cell": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "context": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "input": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "kind": {
+          "const": "experimentResult"
+        },
+        "plan": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "recordedAt": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "snapshot": {
+          "$ref": "#/$defs/typeSnapshot"
+        },
+        "snapshotAssociation": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "status": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "plan",
+        "cell",
+        "artifact",
+        "input",
+        "attempt",
+        "context",
+        "recordedAt",
+        "status"
+      ],
+      "type": "object"
+    },
+    "gatePolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "candidate": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "cells": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "environment": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "equivalentObservations": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "expectedInstances": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "gatePolicy"
+        },
+        "maxAgeMillis": {
+          "type": "integer"
+        },
+        "paths": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "previous": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "transitions": {
+          "items": {
+            "$ref": "#/$defs/typeTransition"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "application",
+        "environment",
+        "previous",
+        "candidate",
+        "maxAgeMillis"
+      ],
+      "type": "object"
+    },
+    "isolationReport": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "experiment": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "kind": {
+          "const": "isolationReport"
+        },
+        "originalCount": {
+          "type": "integer"
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "probes": {
+          "items": {
+            "$ref": "#/$defs/typeExperimentProbe"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "retained": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "target": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "outcome",
+        "experiment",
+        "target",
+        "category",
+        "originalCount",
+        "retained",
+        "probes"
+      ],
+      "type": "object"
+    },
+    "isolationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "$ref": "#/$defs/typeArtifact"
+        },
+        "baseline": {
+          "$ref": "#/$defs/typeInputSet"
+        },
+        "budget": {
+          "$ref": "#/$defs/typeBudget"
+        },
+        "category": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/typeChange"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "isolationRequest"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "target": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "artifact",
+        "baseline",
+        "changes",
+        "target",
+        "category",
+        "budget"
+      ],
+      "type": "object"
+    },
+    "releaseGateReport": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/typeFinding"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "releaseGateReport"
+        },
+        "mode": {
+          "enum": [
+            "behavior-only",
+            "configuration-only",
+            "combined"
+          ],
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "outcome",
+        "checks"
+      ],
+      "type": "object"
+    },
+    "replayReport": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "replayReport"
+        },
+        "originalArtifact": {
+          "$ref": "#/$defs/typeArtifact"
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "target": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "testedArtifact": {
+          "$ref": "#/$defs/typeArtifact"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "outcome",
+        "target",
+        "originalArtifact",
+        "testedArtifact"
+      ],
+      "type": "object"
+    },
+    "snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "activeProfiles": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "application": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "capturePlan": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "capturedAt": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "defaultProfiles": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "environment": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "instance": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "kind": {
+          "const": "snapshot"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/typeObservation"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "profilesKnown": {
+          "type": "boolean"
+        },
+        "release": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "application",
+        "release",
+        "environment",
+        "instance",
+        "capturePlan",
+        "capturedAt",
+        "profilesKnown",
+        "observations"
+      ],
+      "type": "object"
+    },
+    "trustedRunner": {
+      "additionalProperties": false,
+      "properties": {
+        "arguments": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "artifacts": {
+          "additionalProperties": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "context": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "directory": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "environment": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "executable": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "fileTargets": {
+          "additionalProperties": {
+            "items": {
+              "maxLength": 16384,
+              "type": "string"
+            },
+            "maxItems": 4096,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "files": {
+          "additionalProperties": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "trustedRunner"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "tempRoot": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "variableTargets": {
+          "additionalProperties": {
+            "items": {
+              "maxLength": 16384,
+              "type": "string"
+            },
+            "maxItems": 4096,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "variables": {
+          "additionalProperties": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "context",
+        "executable",
+        "arguments",
+        "artifacts"
+      ],
+      "type": "object"
+    },
+    "typeAction": {
+      "additionalProperties": false,
+      "properties": {
+        "operation": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "reference": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "target"
+      ],
+      "type": "object"
+    },
+    "typeArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "release": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "typeAssertion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "typeAssertionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "exit": {
+          "type": "integer"
+        },
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "source": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "tests": {
+          "additionalProperties": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "required"
+      ],
+      "type": "object"
+    },
+    "typeAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "candidateBaseline": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "candidateChanged": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "previousBaseline": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "previousCandidate": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "previousBaseline",
+        "previousCandidate",
+        "candidateBaseline",
+        "candidateChanged"
+      ],
+      "type": "object"
+    },
+    "typeBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "attempts": {
+          "type": "integer"
+        },
+        "maxExperiments": {
+          "type": "integer"
+        },
+        "timeoutMillis": {
+          "type": "integer"
+        },
+        "totalMillis": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "maxExperiments",
+        "attempts",
+        "timeoutMillis",
+        "totalMillis"
+      ],
+      "type": "object"
+    },
+    "typeCaptureObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "export": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "type": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "binding",
+        "kind",
+        "type",
+        "export"
+      ],
+      "type": "object"
+    },
+    "typeCell": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "capture": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "input": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "artifact",
+        "input",
+        "required"
+      ],
+      "type": "object"
+    },
+    "typeChange": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/typeAction"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "after": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "actions"
+      ],
+      "type": "object"
+    },
+    "typeDiagnosisObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "cell": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "evidence": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "instance": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "observation": {
+          "$ref": "#/$defs/typeObservation"
+        },
+        "release": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence",
+        "release",
+        "instance",
+        "observation"
+      ],
+      "type": "object"
+    },
+    "typeDiagnosisSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "cell": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "fromInput": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "cell",
+        "fromInput"
+      ],
+      "type": "object"
+    },
+    "typeExperimentProbe": {
+      "additionalProperties": false,
+      "properties": {
+        "changes": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "changes",
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "typeFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "typeFindings": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/typeFinding"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "behavior-only",
+            "configuration-only",
+            "combined"
+          ],
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "outcome",
+        "checks"
+      ],
+      "type": "object"
+    },
+    "typeInputSet": {
+      "additionalProperties": false,
+      "properties": {
+        "files": {
+          "additionalProperties": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "unset": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "variables": {
+          "additionalProperties": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "typeMatrixReport": {
+      "additionalProperties": false,
+      "properties": {
+        "attribution": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "maxLength": 16384,
+              "type": "string"
+            },
+            "maxProperties": 4096,
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "cells": {
+          "additionalProperties": {
+            "$ref": "#/$defs/typeFindings"
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "kind": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "behavior-only",
+            "configuration-only",
+            "combined"
+          ],
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "paths": {
+          "additionalProperties": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "schemaVersion": {
+          "type": "integer"
+        },
+        "sensitivity": {
+          "items": {
+            "$ref": "#/$defs/typeFinding"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "outcome",
+        "cells",
+        "paths",
+        "sensitivity"
+      ],
+      "type": "object"
+    },
+    "typeMatrixSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/typeArtifact"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "attribution": {
+          "items": {
+            "$ref": "#/$defs/typeAttribution"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "budget": {
+          "$ref": "#/$defs/typeBudget"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/typeInputSet"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "optional": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "paths": {
+          "items": {
+            "$ref": "#/$defs/typePath"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "sensitivities": {
+          "items": {
+            "$ref": "#/$defs/typeSensitivity"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "artifacts",
+        "inputs",
+        "budget"
+      ],
+      "type": "object"
+    },
+    "typeObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/typeOriginLocation"
+        },
+        "provenance": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "state": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "type": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "value": {}
+      },
+      "required": [
+        "id",
+        "kind",
+        "type",
+        "state"
+      ],
+      "type": "object"
+    },
+    "typeObservationSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "bindings": {
+          "additionalProperties": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxProperties": 4096,
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "export": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "type": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "type",
+        "export",
+        "required",
+        "bindings"
+      ],
+      "type": "object"
+    },
+    "typeOriginLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "column": {
+          "type": "integer"
+        },
+        "line": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "line",
+        "column"
+      ],
+      "type": "object"
+    },
+    "typePath": {
+      "additionalProperties": false,
+      "properties": {
+        "cells": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "cells"
+      ],
+      "type": "object"
+    },
+    "typeReplayReport": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "originalArtifact": {
+          "$ref": "#/$defs/typeArtifact"
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "type": "integer"
+        },
+        "target": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "testedArtifact": {
+          "$ref": "#/$defs/typeArtifact"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "outcome",
+        "target",
+        "originalArtifact",
+        "testedArtifact"
+      ],
+      "type": "object"
+    },
+    "typeReport": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "experiment": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "originalCount": {
+          "type": "integer"
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "probes": {
+          "items": {
+            "$ref": "#/$defs/typeExperimentProbe"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "retained": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "schemaVersion": {
+          "type": "integer"
+        },
+        "target": {
+          "maxLength": 16384,
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "outcome",
+        "experiment",
+        "target",
+        "category",
+        "originalCount",
+        "retained",
+        "probes"
+      ],
+      "type": "object"
+    },
+    "typeRule": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed": {
+          "items": {},
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "environment": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "instance": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "observation": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "operator": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "other": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "value": {}
+      },
+      "required": [
+        "id",
+        "operator"
+      ],
+      "type": "object"
+    },
+    "typeSensitivity": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "assertion": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "before": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "observation": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "operator": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "value": {}
+      },
+      "required": [
+        "id",
+        "before",
+        "after",
+        "operator"
+      ],
+      "type": "object"
+    },
+    "typeSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "activeProfiles": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "application": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "capturePlan": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "capturedAt": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "defaultProfiles": {
+          "items": {
+            "maxLength": 16384,
+            "type": "string"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "environment": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "instance": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/typeObservation"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "profilesKnown": {
+          "type": "boolean"
+        },
+        "release": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "application",
+        "release",
+        "environment",
+        "instance",
+        "capturePlan",
+        "capturedAt",
+        "profilesKnown",
+        "observations"
+      ],
+      "type": "object"
+    },
+    "typeTransition": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "expires": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "from": {},
+        "id": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "observation": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "to": {}
+      },
+      "required": [
+        "id",
+        "observation",
+        "dimension",
+        "from",
+        "to",
+        "reason",
+        "required"
+      ],
+      "type": "object"
+    },
+    "verificationReport": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/typeFinding"
+          },
+          "maxItems": 4096,
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "verificationReport"
+        },
+        "mode": {
+          "enum": [
+            "behavior-only",
+            "configuration-only",
+            "combined"
+          ],
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "outcome": {
+          "maxLength": 16384,
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "kind",
+        "outcome",
+        "checks"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://vladislavsolodki.github.io/configverity/schemas/v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/contract"
+    },
+    {
+      "$ref": "#/$defs/capturePlan"
+    },
+    {
+      "$ref": "#/$defs/captureAuthorization"
+    },
+    {
+      "$ref": "#/$defs/snapshot"
+    },
+    {
+      "$ref": "#/$defs/experimentPlan"
+    },
+    {
+      "$ref": "#/$defs/experimentResult"
+    },
+    {
+      "$ref": "#/$defs/behavioralResult"
+    },
+    {
+      "$ref": "#/$defs/trustedRunner"
+    },
+    {
+      "$ref": "#/$defs/comparisonReport"
+    },
+    {
+      "$ref": "#/$defs/verificationReport"
+    },
+    {
+      "$ref": "#/$defs/compatibilityReport"
+    },
+    {
+      "$ref": "#/$defs/gatePolicy"
+    },
+    {
+      "$ref": "#/$defs/releaseGateReport"
+    },
+    {
+      "$ref": "#/$defs/isolationRequest"
+    },
+    {
+      "$ref": "#/$defs/isolationReport"
+    },
+    {
+      "$ref": "#/$defs/bundleManifest"
+    },
+    {
+      "$ref": "#/$defs/replayReport"
+    },
+    {
+      "$ref": "#/$defs/diagnosisReport"
+    }
+  ],
+  "title": "ConfigVerity version 1 protocol"
+}

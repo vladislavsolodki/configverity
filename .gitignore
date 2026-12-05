@@ -1,0 +1,15 @@
+/dist/
+/configverity
+/configverity.exe
+/checkout-results/
+/.configverity-*/
+/.scannerwork/
+/coverage.out
+/integration-tests/feasibility/application/target/
+/integration-tests/feasibility/collector/target/
+__pycache__/
+.gradle/
+/collectors/spring-boot/build/
+/integration-tests/consumer-fixtures/spring/build/
+/integration-tests/consumer-fixtures/spring/target/
+/checkout-diagnosis/

@@ -1,0 +1,21 @@
+{
+  "kind": "trustedRunner",
+  "schemaVersion": 1,
+  "context": "git-init-test",
+  "executable": "/usr/bin/python3",
+  "arguments": ["/absolute/git_test_driver.py", "/absolute/git-2.43.0"],
+  "artifacts": {
+    "previous": "/absolute/git-2.43.0/git",
+    "candidate": "/absolute/git-2.43.0/git"
+  },
+  "variables": {
+    "primary": "CV_PRIMARY",
+    "legacy": "CV_LEGACY",
+    "author-before": "CV_AUTHOR_BASELINE",
+    "author-after": "CV_AUTHOR_MIGRATED"
+  },
+  "variableTargets": {
+    "CV_BRANCH": ["primary", "legacy"],
+    "CV_AUTHOR": ["author-before", "author-after"]
+  }
+}

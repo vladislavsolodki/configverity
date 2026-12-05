@@ -1,0 +1,18 @@
+{
+  "document": {
+    "schemaVersion": 1,
+    "kind": "capturePlan",
+    "application": "routing",
+    "release": "current",
+    "observations": [
+      {
+        "id": "greeting",
+        "binding": "component.greeting ☃",
+        "kind": "componentSetting",
+        "type": "string",
+        "export": "value"
+      }
+    ]
+  },
+  "digest": "sha256:5af3464974e9ac2d5507f3024c8dd455e33dcdbd4b7de0fd810fb4b78529c37e"
+}

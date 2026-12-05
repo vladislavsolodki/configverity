@@ -1,0 +1,10 @@
+{
+  "kind": "gatePolicy",
+  "schemaVersion": 1,
+  "application": "git",
+  "environment": "test",
+  "previous": "previous",
+  "candidate": "candidate",
+  "maxAgeMillis": 60000,
+  "paths": ["migrate"]
+}

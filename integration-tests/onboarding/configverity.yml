@@ -1,0 +1,31 @@
+kind: contract
+schemaVersion: 1
+application: git
+environment: test
+mode: behavior-only
+assertions:
+- id: initial-branch
+  source: structured
+  required: true
+matrix:
+  artifacts:
+  - id: previous
+  - id: candidate
+  inputs:
+  - id: baseline
+    variables: {CV_BRANCH: primary, CV_AUTHOR: author-before}
+  - id: migrated
+    variables: {CV_BRANCH: legacy, CV_AUTHOR: author-after}
+  paths:
+  - id: retain
+    cells: [previous.baseline, candidate.baseline]
+  - id: migrate
+    cells: [previous.baseline, candidate.migrated]
+  budget:
+    attempts: 2
+    maxExperiments: 8
+    timeoutMillis: 10000
+    totalMillis: 60000
+diagnosis:
+  cell: candidate.migrated
+  fromInput: baseline

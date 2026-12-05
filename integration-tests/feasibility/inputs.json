@@ -1,0 +1,24 @@
+{
+  "input_id": "routing-v1",
+  "baseline": {
+    "FIXTURE_ROUTING_ENABLED": "false",
+    "FIXTURE_ROUTING_MODE": "primary",
+    "FIXTURE_ROUTING_WINDOW": "1000ms",
+    "FIXTURE_DIAGNOSTICS": "false"
+  },
+  "changes": {
+    "enable-routing": {"FIXTURE_ROUTING_ENABLED": "true"},
+    "alternate-route": {"FIXTURE_ROUTING_MODE": "alternate"},
+    "equivalent-window": {"FIXTURE_ROUTING_WINDOW": "1s"},
+    "enable-diagnostics": {"FIXTURE_DIAGNOSTICS": "true"}
+  },
+  "bridge": {"FIXTURE_ROUTING_MODE": "bridge"},
+  "assertions": ["route.contract", "route.interaction"],
+  "target": "route.interaction",
+  "baseline_release": "previous",
+  "candidate_release": "candidate",
+  "paths": {
+    "direct": [["previous", "baseline"], ["previous", "candidate"], ["candidate", "bridge"]],
+    "bridge": [["previous", "baseline"], ["previous", "bridge"], ["candidate", "bridge"]]
+  }
+}

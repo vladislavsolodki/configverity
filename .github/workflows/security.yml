@@ -1,0 +1,46 @@
+name: Dependency verification
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '29 4 * * 2'
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.4'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: go mod verify
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+      - name: Verify the packaged Linux CLI
+        run: |
+          python3 scripts/package_cli.py --output "$RUNNER_TEMP/security-cli"
+          python3 scripts/verify_native_archive.py "$RUNNER_TEMP/security-cli" --system linux --architecture amd64
+          mkdir "$RUNNER_TEMP/security-binary" "$RUNNER_TEMP/security-evidence"
+          tar -xzf "$RUNNER_TEMP/security-cli/configverity-1.0.0-linux-amd64.tar.gz" -C "$RUNNER_TEMP/security-binary"
+          cp "$RUNNER_TEMP/security-cli/SHA256SUMS" "$RUNNER_TEMP/security-evidence/"
+          go version -m -json "$RUNNER_TEMP/security-binary/configverity" > "$RUNNER_TEMP/security-evidence/cli-build.json"
+          go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -mode=binary "$RUNNER_TEMP/security-binary/configverity"
+      - run: python3 scripts/inventory.py --output "$RUNNER_TEMP/security-evidence/resolved-project.cdx.json"
+      - run: python3 scripts/build_osv_scanner.py --output "$RUNNER_TEMP/osv-scanner"
+      - run: >-
+          "$RUNNER_TEMP/osv-scanner" scan source -L "$RUNNER_TEMP/security-evidence/resolved-project.cdx.json"
+          --all-vulns --format json --output-file "$RUNNER_TEMP/security-evidence/osv.json"
+      - if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: dependency-verification-evidence
+          path: ${{ runner.temp }}/security-evidence/
