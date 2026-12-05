@@ -2,9 +2,21 @@
 
 ## Install the CLI
 
-1. Download the CLI archive for your platform, `SHA256SUMS`, and `SHA256SUMS.asc` from the `v1.0.0` entry in [GitHub Releases](https://github.com/vladislavsolodki/configverity/releases).
-2. Verify the manifest signature with the release signing key. Compare the archive's SHA-256 with its entry in `SHA256SUMS`.
-3. Extract the executable, place it on your `PATH`, and run `configverity version` to confirm `1.0.0`.
+1. Download the CLI archive for your platform, `SHA256SUMS`, and `SHA256SUMS.asc` from the [v1.0.0 release](https://github.com/vladislavsolodki/configverity/releases/tag/v1.0.0).
+2. Download the public signing key and save it as `configverity-release-key.asc`. Check that its fingerprint is `3B52D64E935D1AC98C6EA50D67640D01B5792C1B`. [Download the release signing key](https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x3B52D64E935D1AC98C6EA50D67640D01B5792C1B)
+
+   ```sh
+   gpg --show-keys --with-fingerprint configverity-release-key.asc
+   ```
+
+3. Import the verified key and check that GnuPG reports a good signature from that fingerprint. Compare the archive's SHA-256 with its entry in `SHA256SUMS`.
+
+   ```sh
+   gpg --import configverity-release-key.asc
+   gpg --verify SHA256SUMS.asc SHA256SUMS
+   ```
+
+4. Extract the executable, place it on your `PATH`, and run `configverity version` to confirm `1.0.0`.
 
 ### Build the CLI from source
 

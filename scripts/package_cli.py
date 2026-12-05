@@ -78,8 +78,13 @@ def main():
         if first_bytes != second_bytes:
             raise RuntimeError("CLI builds differ")
         files = [(executable, first_bytes, 0o755)]
-    for name in ("LICENSE", "README.md", "THIRD_PARTY_NOTICES.md", "schemas/v1.json"):
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md", "schemas/v1.json"):
         files.append((name, (ROOT / name).read_bytes(), 0o644))
+    # Keep links to repository-only files usable from an extracted archive.
+    source_url = f"https://github.com/vladislavsolodki/configverity/blob/{revision}/"
+    readme = (ROOT / "README.md").read_bytes().decode("utf-8")
+    readme = re.sub(r"\]\((?=docs/|(?:CONTRIBUTING|SECURITY)\.md[)#])", f"]({source_url}", readme)
+    files.append(("README.md", readme.encode("utf-8"), 0o644))
     files.append(("build.json", (json.dumps(metadata, sort_keys=True, indent=2) + "\n").encode(), 0o644))
     extension = "zip" if windows else "tar.gz"
     package = args.output / f"configverity-{args.version}-{system}-{architecture}.{extension}"

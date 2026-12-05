@@ -4,6 +4,8 @@
 /checkout-results/
 /.configverity-*/
 /.scannerwork/
+/.vscode/
+/.sonarlint/
 /coverage.out
 /integration-tests/feasibility/application/target/
 /integration-tests/feasibility/collector/target/
