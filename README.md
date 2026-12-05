@@ -33,6 +33,6 @@ A compatibility matrix checks combinations of application artifacts and deployme
 
 Isolation reruns a selected failure against subsets of declared changes within an experiment budget. With verified 1-minimality, the retained set still reproduces the failure and every admissible removal of one retained group conclusively stops it. Smaller failing sets may exist elsewhere. A bundle records the recipe and digests. Replay requires a separately authorized local runner, which resolves protected inputs by reference. [Trusted execution and replay](docs/execution.md)
 
-Linux amd64 is verified for both offline analysis and trusted application execution. Windows amd64 and macOS arm64 cross-compile and await native offline verification. Trusted application execution requires Linux with process-descriptor support. [Compatibility and CLI reference](docs/compatibility.md)
+Linux amd64 is verified for both offline analysis and trusted application execution. Native offline verification passed on Windows amd64 and macOS arm64. Trusted application execution requires Linux with process-descriptor support. [Compatibility and CLI reference](docs/compatibility.md)
 
 [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Apache License 2.0](LICENSE)

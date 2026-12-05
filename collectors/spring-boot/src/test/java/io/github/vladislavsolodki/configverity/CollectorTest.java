@@ -107,8 +107,8 @@ class CollectorTest {
         var readings = StrictJson.read(result).getAsJsonArray("observations");
         assertThat(readings.get(0).getAsJsonObject().get("state").getAsString()).isEqualTo("invalid");
         assertThat(readings.get(1).getAsJsonObject().get("state").getAsString()).isEqualTo("protected");
-        assertThat(readings.get(2).getAsJsonObject().getAsJsonArray("value").toString())
-                .isEqualTo("[\"1000000000ns\",\"1000000000ns\"]");
+        assertThat(readings.get(2).getAsJsonObject().getAsJsonArray("value"))
+                .hasToString("[\"1000000000ns\",\"1000000000ns\"]");
         assertThat(Files.readString(result)).doesNotContain("synthetic-hidden-list-value", "synthetic-exception-data");
     }
 

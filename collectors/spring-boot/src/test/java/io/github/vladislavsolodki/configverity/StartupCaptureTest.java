@@ -1,6 +1,7 @@
 package io.github.vladislavsolodki.configverity;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.nio.file.Files;
@@ -52,7 +53,7 @@ class StartupCaptureTest {
     /** A null event establishes that disabled capture returns before consulting the application. */
     @Test
     void disabledListenerDoesNotConsultAnEventOrFiles() {
-        listener.onApplicationEvent(null);
+        assertThatCode(() -> listener.onApplicationEvent(null)).doesNotThrowAnyException();
     }
 
     /** Explicit enabling cannot proceed with a missing plan, authorization, or output setting. */

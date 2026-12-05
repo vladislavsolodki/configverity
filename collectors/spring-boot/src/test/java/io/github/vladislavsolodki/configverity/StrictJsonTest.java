@@ -70,7 +70,8 @@ class StrictJsonTest {
             assertThatThrownBy(() -> StrictJson.string(parsed, invalidField)).isInstanceOf(IOException.class);
         }
         Files.writeString(payload, "{\"value\":1}");
-        assertThatThrownBy(() -> StrictJson.string(StrictJson.read(payload), "value")).isInstanceOf(IOException.class);
+        var numericPayload = StrictJson.read(payload);
+        assertThatThrownBy(() -> StrictJson.string(numericPayload, "value")).isInstanceOf(IOException.class);
     }
 
     /** Writes a fixture and requires the strict reader to reject it with an I/O failure. */
