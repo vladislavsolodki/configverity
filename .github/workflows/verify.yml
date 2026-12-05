@@ -35,7 +35,7 @@ jobs:
     strategy:
       matrix:
         boot: ['3.5.16', '4.2.0']
-        java: ['21.0.13.1', '25.0.5.1']
+        java: ['21.0.13+1.2', '25.0.5+1.2']
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -46,7 +46,7 @@ jobs:
           java-version: ${{ matrix.java }}
       - working-directory: collectors/spring-boot
         run: ./gradlew --no-daemon --dependency-verification strict -PspringBootVersion=${{ matrix.boot }} spotlessCheck test assemble jacocoTestCoverageVerification
-      - if: matrix.boot == '3.5.16' && matrix.java == '25.0.5.1'
+      - if: matrix.boot == '3.5.16' && matrix.java == '25.0.5+1.2'
         working-directory: collectors/spring-boot
         run: |
           cp -a build/libs "$RUNNER_TEMP/collector-first"
@@ -90,7 +90,7 @@ jobs:
     timeout-minutes: 30
     strategy:
       matrix:
-        java: ['21.0.13.1', '25.0.5.1']
+        java: ['21.0.13+1.2', '25.0.5+1.2']
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
