@@ -17,7 +17,7 @@ repositories {
 val springBootVersion = providers.gradleProperty("springBootVersion").getOrElse("3.5.16")
 
 dependencies {
-    compileOnly("org.springframework.boot:spring-boot:3.5.16")
+    compileOnly("org.springframework.boot:spring-boot:4.2.1")
     implementation("com.google.code.gson:gson:2.15.0")
     testImplementation(platform("org.springframework.boot:spring-boot-dependencies:$springBootVersion"))
     testImplementation(platform("org.apache.logging.log4j:log4j-bom:2.26.1"))
