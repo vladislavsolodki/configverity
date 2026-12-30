@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
+	"strconv"
 
 	"github.com/spf13/cobra"
 )
@@ -35,10 +37,10 @@ matrix:
 const initialRunner = `kind: trustedRunner
 schemaVersion: 1
 context: local-test
-executable: /bin/true
+executable: %s
 arguments: []
 artifacts:
-  candidate: /bin/true
+  candidate: %s
 `
 
 // initCommand writes editable starter documents without launching their runner.
@@ -64,7 +66,12 @@ func writeStarterFiles() error {
 		return errors.Join(err, contract.Close(), os.Remove(contract.Name()))
 	}
 	_, contractErr := contract.WriteString(initialContract)
-	_, runnerErr := runner.WriteString(initialRunner)
+	truePath := "/bin/true"
+	if resolved, err := filepath.EvalSymlinks(truePath); err == nil {
+		truePath = resolved
+	}
+	quotedPath := strconv.Quote(truePath)
+	_, runnerErr := fmt.Fprintf(runner, initialRunner, quotedPath, quotedPath)
 	if err := errors.Join(contractErr, runnerErr, contract.Close(), runner.Close()); err != nil {
 		return errors.Join(err, os.Remove(contract.Name()), os.Remove(runner.Name()))
 	}

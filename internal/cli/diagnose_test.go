@@ -33,7 +33,7 @@ func TestDiagnosePreservesFailedGateThroughIsolationReplayAndResume(t *testing.T
 		Arguments: []string{"-c", `result=pass
 if [ -n "$ROUTE" ]; then result=fail; fi
 printf '{"kind":"behavioralResult","schemaVersion":1,"experiment":"%s","attempt":"%s","assertions":[{"id":"route","outcome":"%s"}]}\n' "$CONFIGVERITY_EXPERIMENT" "$CONFIGVERITY_ATTEMPT" "$result" > "$CONFIGVERITY_RESULT"`},
-		Artifacts:       map[string]string{"previous": "/bin/true", "candidate": "/bin/true"},
+		Artifacts:       map[string]string{"previous": fixtureExecutable(t, "/bin/true"), "candidate": fixtureExecutable(t, "/bin/true")},
 		Variables:       map[string]string{"empty": "CV_DIAGNOSE_EMPTY", "target": "CV_DIAGNOSE_TOKEN"},
 		VariableTargets: map[string][]string{"ROUTE": {"empty", "target"}}}
 	runnerPath := writeGateFixture(t, directory, "runner", runner)

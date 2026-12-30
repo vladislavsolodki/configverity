@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: "/"
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: gradle
+    directories:
+      - "/collectors/spring-boot"
+      - "/integration-tests/consumer-fixtures/spring"
+    schedule:
+      interval: weekly
+    ignore:
+      # The consumer fixture installs the collector staged by this repository.
+      - dependency-name: "io.github.vladislavsolodki:configverity-spring-boot"
+
+  - package-ecosystem: maven
+    directories:
+      - "/integration-tests/consumer-fixtures/spring"
+      - "/integration-tests/feasibility/application"
+      - "/integration-tests/feasibility/collector"
+    schedule:
+      interval: weekly
+    ignore:
+      # The consumer fixture installs the collector staged by this repository.
+      - dependency-name: "io.github.vladislavsolodki:configverity-spring-boot"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

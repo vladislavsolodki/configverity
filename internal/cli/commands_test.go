@@ -204,6 +204,15 @@ func TestReleaseGateRequiresCompleteInputsAndExplicitClock(t *testing.T) {
 	}
 }
 
+func fixtureExecutable(t *testing.T, path string) string {
+	t.Helper()
+	resolved, err := filepath.EvalSymlinks(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return resolved
+}
+
 // Fresh results from the same runner and plan can be reused; stale or mismatched attempts cannot.
 func TestMatrixResumeUsesOnlyFreshMatchingEvidence(t *testing.T) {
 	if runtime.GOOS != "linux" {
@@ -221,8 +230,9 @@ func TestMatrixResumeUsesOnlyFreshMatchingEvidence(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	runner := execution.Runner{Header: protocol.Document("trustedRunner"), Context: "lab", Executable: "/bin/true",
-		Artifacts: map[string]string{"app": "/bin/true"}}
+	truePath := fixtureExecutable(t, "/bin/true")
+	runner := execution.Runner{Header: protocol.Document("trustedRunner"), Context: "lab", Executable: truePath,
+		Artifacts: map[string]string{"app": truePath}}
 	contractPath := writeGateFixture(t, directory, "contract", document)
 	planPath := writeGateFixture(t, directory, "plan", plan)
 	runnerPath := writeGateFixture(t, directory, "runner", runner)
