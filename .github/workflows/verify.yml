@@ -80,7 +80,7 @@ jobs:
           python-version: '3.12'
       - run: python scripts/package_cli.py --output dist
       - run: python scripts/verify_native_archive.py dist --system ${{ matrix.system }} --architecture ${{ matrix.architecture }}
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: cli-${{ matrix.os }}
           path: dist/
